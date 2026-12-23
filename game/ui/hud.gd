@@ -207,11 +207,12 @@ func _right(pos: Vector2, words: String, px: int, tint: Color) -> void:
 func _objective() -> void:
 	var full: bool = harvest.filled()
 	var target: int = harvest.goal()
+	var per_palm: int = harvest.target()
 	var progress: int = harvest.progress()
 	_panel(Rect2(30,27,308,154),PANEL,16)
 	_text(Vector2(49,50),Route.title(job.yard.level_id).to_upper(),20,MINT,DISPLAY)
 	_right(Vector2(318,50),_cash(harvest.pay()),20,GOLD if harvest.pay()>=0 else ALERT)
-	var prompt := "ORDER FILLED" if full else ("EACH PALM" if job.yard.level.each else "EITHER PALM")
+	var prompt := "ORDER FILLED" if full else "HARVEST ALL PALMS"
 	_text(Vector2(49,81),prompt,23,PAPER,DISPLAY)
 	_right(Vector2(318,81),"%d / %d"%[progress,target] if not full else "%d picked"%p.delivered,19,GOLD)
 	var gap: float = 274.0/job.palms.size()
@@ -222,12 +223,11 @@ func _objective() -> void:
 		var x: float = 49.0+i*gap
 		var ink: Color = INK if active else Route.COLOURS[i]
 		var tint: Color = Route.COLOURS[i] if active else Color("245047")
-		var count: int = palm.delivered
-		var label: String = palm.letter+"  "+str(count)
-		if job.yard.level.each: label += "/"+str(harvest.target())
+		var count: int = harvest.tree_progress(palm)
+		var label := "%s  %d/%d"%[palm.letter,count,per_palm]
 		_panel(Rect2(x,103,gap-5,31),tint,7)
 		_text(Vector2(x+(gap-5)/2,118),label,17,ink,DISPLAY,true)
-		var fraction := float(progress)/target if not job.yard.level.each else minf(1.0,float(count)/harvest.target())
+		var fraction := float(count)/per_palm
 		_panel(Rect2(x,135,gap-5,4),Color("3a6259"),2)
 		if fraction>0: _panel(Rect2(x,135,(gap-5)*fraction,4),MINT if done else GOLD,2)
 	var extra := "Trims  %d / %d"%[harvest.trims(),job.palms.size()*3]
@@ -359,7 +359,7 @@ func _ground_hints(typing_chat:=false) -> void:
 			if near.windy and hazard!="Gusts": hazard += " + gusts"
 			_hint("E","Climb palm "+near.letter+"    /    "+hazard,GOLD)
 	elif squad and harvest.filled(): _hint("4","Call the crew down    /    Hold right click to catch",MINT)
-	elif job.yard.level.each and not harvest.filled() and harvest.progress()>0:
+	elif not harvest.filled() and harvest.progress()>0:
 		_hint("F","Face an unfinished palm    /    E  pick up fruit or climb    /    Shift  run")
 	elif fruit.nearest(): _hint("E","Pick up loose coconuts nearby    /    Shift  run    /    Space  jump")
 	elif squad and squad.up_tree()>0: _hint("Right click","Hold to catch    /    Space  jump    /    Shift  run")

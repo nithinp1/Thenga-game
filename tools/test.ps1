@@ -1,5 +1,5 @@
 # Run from the workspace with pwsh -File .\tools\test.ps1
-param([switch]$Pictures)
+param([switch]$Pictures,[switch]$PalmOrders)
 $ErrorActionPreference = 'Stop'
 $editor = Join-Path $env:LOCALAPPDATA 'Programs\Godot\4.8-stable\Godot_v4.8-stable_win64_console.exe'
 if ($env:GODOT_CONSOLE) { $editor = $env:GODOT_CONSOLE }
@@ -18,6 +18,11 @@ function Invoke-ThengaCheck {
 }
 if (-not (Test-Path -LiteralPath $editor)) { throw "Set the path to your Godot 4.8 console editor near the top of this script." }
 Invoke-ThengaCheck @('--headless','--import','--quiet')
+Invoke-ThengaCheck @('--headless','--quit-after','350','--script','res://tests/palm_orders.gd','--','--playtest')
+if ($PalmOrders) {
+    & (Join-Path $PSScriptRoot 'test-crew.ps1') -Players 2 -Route
+    return
+}
 Invoke-ThengaCheck @('--headless','--quit-after','350','--script','res://tests/aim_test.gd','--','--playtest')
 foreach ($case in @('room_test','voice_test','team_rules')) {
     Invoke-ThengaCheck @('--headless','--quit-after','3400','--script',"res://tests/$case.gd",'--','--playtest')

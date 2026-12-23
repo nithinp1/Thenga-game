@@ -86,7 +86,19 @@ try {
         $options = "$launch $screen --quit-after 14500 --script ""$driver"" -- $testArgs --seat=$n"
         $file = Join-Path $logs "$report-$n"
         $seats += Start-Process -FilePath $editor -WindowStyle Hidden -ArgumentList $options -PassThru -WorkingDirectory $workingDirectory -RedirectStandardOutput "$file.log" -RedirectStandardError "$file.err"
-        Start-Sleep -Milliseconds 340
+        if ($Route -and -not $Internet -and $n -eq 1) {
+            # A fresh copy of the editor can take longer to load the pack
+            # than the guest. Wait for the actual game socket before joining.
+            $deadline = [DateTime]::UtcNow.AddSeconds(20)
+            while (-not (Select-String -LiteralPath "$file.log" -Pattern "^LAN ready $port$" -Quiet)) {
+                if ($seats[0].HasExited -or [DateTime]::UtcNow -gt $deadline) {
+                    throw "LAN host did not start. Check $file.log and $file.err"
+                }
+                Start-Sleep -Milliseconds 100
+            }
+        } else {
+            Start-Sleep -Milliseconds 340
+        }
     }
     foreach ($n in 1..$Players) {
         $proc = $seats[$n-1]

@@ -18,7 +18,6 @@ const HIVE_ARC := 0.72
 const SWING_TIME := 0.53
 const CONTACT := 0.215
 const START_DISTANCE := 7.7
-const ORDER := 3
 const YARD_PITCH := -1.245
 const CHARGE_SECONDS := 0.82
 const CRUISE_SPEED := 7.6

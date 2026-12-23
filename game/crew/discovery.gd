@@ -3,7 +3,7 @@ extends RefCounted
 
 # Use the same revision for LAN discovery and the room handshake. An
 # incompatible build should never appear as a room you can select.
-const PROTOCOL := "THENGA-6-0"
+const PROTOCOL := "THENGA-6-1"
 const QUERY := PROTOCOL+"-FIND"
 const REPLY := PROTOCOL+"-HERE"
 var socket: PacketPeerUDP

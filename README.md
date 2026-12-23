@@ -1,6 +1,6 @@
 # THENGA · The five-yard route
 
-[**Download the Windows installer**](https://github.com/nithinp1/Thenga-game/releases/download/v0.6.0/THENGA-0.6.0-Setup.exe) · [Portable ZIP](https://github.com/nithinp1/Thenga-game/releases/download/v0.6.0/THENGA-0.6.0-Windows.zip) · [Releases](https://github.com/nithinp1/Thenga-game/releases) · [Controls](HOW-TO-PLAY.txt)
+[**Download the Windows installer**](https://github.com/nithinp1/Thenga-game/releases/download/v0.6.1/THENGA-0.6.1-Setup.exe) · [Portable ZIP](https://github.com/nithinp1/Thenga-game/releases/download/v0.6.1/THENGA-0.6.1-Windows.zip) · [Releases](https://github.com/nithinp1/Thenga-game/releases) · [Controls](HOW-TO-PLAY.txt)
 
 ![THENGA and the five playable yards in Alappuzha](THENGA-Route.png)
 
@@ -11,7 +11,7 @@ expensive. Babu Chettan has chosen this moment to read his newspaper.
 On **Windows x64**, run the installer and open THENGA from the Start menu.
 For portable play, extract the whole ZIP and keep `thenga_link.dll` beside
 `THENGA.exe`. Press **W** for offline solo or **M** for a private room
-with up to four players. Everyone should use **v0.6.0**.
+with up to four players. Everyone should use **v0.6.1**.
 
 ## Pick a yard
 
@@ -22,7 +22,7 @@ empty hands faces an unfinished palm.
 
 | Level | Palms | Solo order | Crew order | Watch for |
 | --- | ---: | --- | --- | --- |
-| 01 · Mango Court | 2 | 3 total | 6 total | A hive and a squirrel |
+| 01 · Mango Court | 2 | 3 per palm | 6 per palm | A hive and a squirrel |
 | 02 · Ferry Landing | 2 | 2 per palm | 4 per palm | A squirrel at the first trunk |
 | 03 · Coir Lane | 3 | 2 per palm | 3 per palm | Ribbons warning of gusts |
 | 04 · Monsoon Garden | 3 | 3 per palm | 4 per palm | Gusts on every palm |
@@ -32,7 +32,8 @@ Circle a hive with **A / D**. For a striped squirrel, go around the back
 or hold **Space** until it runs past. When the wind picks up, brace until
 the warning clears. Press **Space** during a slip to recover.
 
-You can split the crew across several palms. Extra fruit still pays.
+Every palm needs its own target. Crew members share each tree's progress.
+Extra coconuts earn money but cannot fill another palm's counter.
 When everyone is back down with empty hands, the host presses **R** on
 the receipt to take the whole room to the next yard. A wipe retries
 the same yard. After Festival Grove, the route loops back to Mango Court.
@@ -52,7 +53,7 @@ your chosen outfit there.
 
 ## Invite a friend
 
-Share the [Windows release](https://github.com/nithinp1/Thenga-game/releases/tag/v0.6.0) with your friend. No Tailscale or game account is needed. The [friend guide](PLAY-WITH-A-FRIEND.txt) includes first steps
+Share the [Windows release](https://github.com/nithinp1/Thenga-game/releases/tag/v0.6.1) with your friend. No Tailscale or game account is needed. The [friend guide](PLAY-WITH-A-FRIEND.txt) includes first steps
 for a climber and catcher.
 
 1. Both players press **M** at the opening yard, choose **Internet** and enter names.
@@ -124,8 +125,9 @@ The host presses **R** to retry the same yard or to move on after a win.
    Hold the button and release for a harder throw. **Right-click** drops
    the fruit straight from your hand. Try to land it in the woven basket.
 4. **F** looks up again. Circle with **A** or **D** to reach the next bunch.
-   Send down three in Mango Court. Every extra fruit can earn money. Hold **S**
-   to climb down. If loose fruit remains, you get nine seconds to start
+   In Mango Court, send down three from the first palm. Hold **S** to climb
+   down, then press **F** on foot to face the other palm. Send down three
+   more from that tree and descend. If loose fruit remains, you get nine seconds to start
    collecting it. Carry it to the basket for the bonus. Press **Enter** with
    empty hands to collect your pay immediately after descending.
 
@@ -273,7 +275,12 @@ chat history and room lock while Godot loads each new property. The host
 starts a new round number, waits for the crew's ready messages, then
 releases the crew into the yard. The round number filters out stale
 movement and impact messages. Slow-loading clients can still catch up
-from a complete world snapshot. Both transports use protocol THENGA-6-0.
+from a complete world snapshot. Both transports use protocol THENGA-6-1.
+
+Run `pwsh -File .\tools\test.ps1 -PalmOrders` to check Mango Court solo
+and in a two-player room. The solo check clears each palm first in turn.
+The crew check sends down nine from A and five from B, verifies the bill
+stays closed, then delivers the sixth from B to finish the level.
 
 Run `pwsh -File .\tools\test-crew.ps1 -Route -Players 2` for a local
 transition check. Use `-Players 4` for a full crew or add `-Internet` to
@@ -283,7 +290,7 @@ the first yard and simultaneous changes on separate palms. It checks
 that the connection, seat, skin and lock stay the same. Two separate
 home connections have yet to be verified.
 
-The older `tools/test.ps1` uses some controls and expectations from the
+The full suite in `tools/test.ps1` uses some controls and expectations from the
 single-palm prototype. Those drivers need updating for current controls,
 knockouts and the multi-palm targets.
 

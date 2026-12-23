@@ -78,10 +78,16 @@ func _run() -> void:
 			_fail("internet setup "+room.status)
 			return
 	elif seat==1:
-		room.host_room("Host")
+		if not room.host_room("Host"):
+			_fail("host "+room.status)
+			return
 		room.pin = "5823"
+		print("LAN ready ",room.network.get_local_port())
 	else:
-		room.join_room("Seat%d"%seat,"127.0.0.1:"+str(port),"5823")
+		if not room.join_room("Seat%d"%seat,"127.0.0.1:"+str(port),"5823"):
+			_fail("join "+room.status)
+			return
+		print("LAN guest connecting to ",room.server.get_remote_port())
 	var max_wait := 108000 if online else 18000
 	while room.players.size()<count and Time.get_ticks_msec()-started<max_wait and not ended: await _frame()
 	if room.players.size()!=count:
@@ -149,11 +155,17 @@ func _run() -> void:
 		if seat!=1: room.say("seen%d"%k)
 		else:
 			if not await _heard("seen%d"%k,deadline): return
-			team.defeat = k==2
-			team.finish()
+			if k==0:
+				if not _finish_mango(team,trees): return
+			else:
+				team.defeat = k==2
+				team.finish()
 		while not team.done and not ended and Time.get_ticks_msec()<deadline: await _frame()
 		if not team.done or team.defeat!=(k==2):
 			_fail("result mismatch")
+			return
+		if k==0 and (not team.h.filled() or trees[0].delivered!=9 or trees[1].delivered!=6):
+			_fail("crew received a bill before both palms were ready")
 			return
 		print("Seat ",id,"   epoch ",room.epoch,"   ",current_scene.yard.level.name,"   palms ",trees.size(),"   connected ",room.players.size())
 		if seat!=1: room.say("done%d"%k)
@@ -170,6 +182,30 @@ func _run() -> void:
 			for n in 7: await _frame()
 	print("ROUTE OK seat ",id,"   ",PATH.size()," yards / same connection")
 	quit(0)
+
+# First yard only. Return everyone to the ground, overfill A and leave B
+# one short. Let the host's normal settlement logic send the final receipt.
+func _finish_mango(team, trees: Array) -> bool:
+	for actor in team.workers.values():
+		actor.phase = actor.Phase.YARD
+	# Coconut 4 on each tree already landed during the snapshot check.
+	var a = trees[0]
+	var b = trees[1]
+	for i in a.nuts.size():
+		if a.attached(i): team.h.impact("yard",a.position,-1,1,a.detach(i,team.h))
+	for i in b.nuts.size():
+		if not b.attached(i): continue
+		if b.delivered==team.h.target()-1: break
+		team.h.impact("yard",b.position,-1,2,b.detach(i,team.h))
+	team.advance(1.0/60.0,0,0,false,false)
+	if team.wait_for_bill>0 or team.done or team.h.progress()!=11:
+		_fail("surplus on palm A covered a missing coconut on B")
+		return false
+	for i in b.nuts.size():
+		if not b.attached(i): continue
+		team.h.impact("yard",b.position,-1,2,b.detach(i,team.h))
+		break
+	return true
 
 func _heard(msg: String, until: int) -> bool:
 	while not ended and Time.get_ticks_msec()<until:

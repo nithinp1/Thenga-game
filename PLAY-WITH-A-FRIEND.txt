@@ -1,12 +1,12 @@
-THENGA    /    Play with a friend    /    Windows x64    /    0.6.0
+THENGA    /    Play with a friend    /    Windows x64    /    0.6.1
 
 START ON BOTH PCs
 
 Download the same version on both PCs.
-https://github.com/nithinp1/Thenga-game/releases/tag/v0.6.0
+https://github.com/nithinp1/Thenga-game/releases/tag/v0.6.1
 
-Run THENGA-0.6.0-Setup.exe and open THENGA from the Start menu. Or extract
-THENGA-0.6.0-Windows.zip into a fresh folder and open THENGA.exe there.
+Run THENGA-0.6.1-Setup.exe and open THENGA from the Start menu. Or extract
+THENGA-0.6.1-Windows.zip into a fresh folder and open THENGA.exe there.
 Keep thenga_link.dll beside it. No Tailscale, Godot or game account is needed.
 Older builds have different room rules. Open THENGA-Field-Guide.png
 for the illustrated controls and THENGA-Crew.png for all eight skins.
@@ -37,8 +37,8 @@ A new room gets a new code.
 
 FIVE YARDS IN ONE ROOM
 
-Mango Court needs six coconuts across either palm. After that every palm
-has its own target. Split up to climb different palms or have one person
+Mango Court needs six coconuts from palm A and six from palm B. These are
+shared crew targets. Split up to climb different palms or have one person
 catch. Match the letter and the painted bands to the counters. On foot,
 F with empty hands faces an unfinished palm. With fruit, F faces the basket.
 
@@ -80,7 +80,7 @@ THE FIRST FIVE MINUTES
 
 IF YOU CANNOT JOIN
 
-- Check both lobbies show v0.6.0 beside PRIVATE CO-OP, Internet is
+- Check both lobbies show v0.6.1 beside PRIVATE CO-OP, Internet is
   selected and the whole ZIP has been extracted. If the DLL is missing,
   extract again from the same ZIP. Do not download DLLs from other sites.
 - Give the host a moment to connect. Check that the host is still in the

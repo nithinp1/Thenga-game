@@ -1,4 +1,4 @@
-THENGA    /    Coconut crew    /    0.6.0
+THENGA    /    Coconut crew    /    0.6.1
 
 Run the installer or extract the whole Windows ZIP and keep thenga_link.dll
 beside THENGA.exe. Open THENGA. Press W for solo or M for the lobby.
@@ -7,10 +7,11 @@ FIVE YARDS
 
 Use the arrows on the title screen or in the host's lobby to choose a
 starting level. The letter and coloured rings identify each working palm.
-Each has nine coconuts and three dry fronds. Harvest more for extra pay.
+Each has nine coconuts and three dry fronds. Meet the target on every palm.
+Extra fruit earns money but cannot count toward a different palm.
 
                       Palms        Solo             Crew
-01  Mango Court         2          3 total          6 total
+01  Mango Court         2          3 per palm       6 per palm
 02  Ferry Landing       2          2 per palm       4 per palm
 03  Coir Lane           3          2 per palm       3 per palm
 04  Monsoon Garden      3          3 per palm       4 per palm

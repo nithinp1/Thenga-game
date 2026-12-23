@@ -69,18 +69,21 @@ func closest(point: Vector3, unfinished:=false):
 	return best
 
 func target() -> int:
-	return yard.level.crew if crew else yard.level.solo
+	return Route.per_palm(yard.level,crew!=null)
 
 func goal() -> int:
 	return Route.goal(yard.level,crew!=null)
 
 func tree_done(tree) -> bool:
-	return tree.delivered>=target() if yard.level.each else p.delivered>=goal()
+	return tree.delivered>=target()
+
+# Keep the full harvest for pay. Surplus fruit cannot fill another palm's order.
+func tree_progress(tree) -> int:
+	return mini(tree.delivered,target())
 
 func progress() -> int:
-	if not yard.level.each: return mini(p.delivered,goal())
 	var total := 0
-	for tree in palms: total += mini(tree.delivered,target())
+	for tree in palms: total += tree_progress(tree)
 	return total
 
 func filled() -> bool:
