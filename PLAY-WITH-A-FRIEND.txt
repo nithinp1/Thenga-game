@@ -1,0 +1,109 @@
+THENGA    /    Play with a friend    /    Windows x64    /    0.6.0
+
+START ON BOTH PCs
+
+Download the same version on both PCs.
+https://github.com/nithinp1/Thenga-game/releases/tag/v0.6.0
+
+Run THENGA-0.6.0-Setup.exe and open THENGA from the Start menu. Or extract
+THENGA-0.6.0-Windows.zip into a fresh folder and open THENGA.exe there.
+Keep thenga_link.dll beside it. No Tailscale, Godot or game account is needed.
+Older builds have different room rules. Open THENGA-Field-Guide.png
+for the illustrated controls and THENGA-Crew.png for all eight skins.
+
+AT DIFFERENT HOUSES    /    2 TO 4 PLAYERS
+
+1. Both players press M at the opening yard. Choose Internet and enter
+   your names. Pick a skin with the colour swatches or arrows. You can
+   still change your look in the room before the host starts the job.
+2. Host clicks Host online. Wait for a code, click Copy code and send
+   the copied text privately to your friend. Keep the game open.
+3. Friend copies the code from your message, clicks Paste under Join by
+   code, then clicks Join room. You can also type the 16 letters and
+   numbers. Capitals and hyphens are optional. There is no second PIN.
+4. Once both names appear, the friend can click Ready up. The host
+   chooses a yard with the arrows and clicks Start job. Lock room keeps
+   any extra players out.
+
+If the room cannot be found, have the host click Copy full code. Paste
+that longer code in the very same box and click Join room. If the host
+sees Full code ready, use Copy full code straight away. This skips the
+short code lookup. Both PCs still need Internet access.
+
+Only share codes with people you trust. Keep the host's game open.
+Esc lets the host copy an invite, unlock the room for someone joining
+late or end the session. Ending the room ends the job for everyone.
+A new room gets a new code.
+
+FIVE YARDS IN ONE ROOM
+
+Mango Court needs six coconuts across either palm. After that every palm
+has its own target. Split up to climb different palms or have one person
+catch. Match the letter and the painted bands to the counters. On foot,
+F with empty hands faces an unfinished palm. With fruit, F faces the basket.
+
+Ferry Landing needs four per palm. Coir Lane needs three per palm.
+Monsoon Garden and Festival Grove need four per palm. Each palm has nine
+fruit and three dry fronds. Each landing counts just once. Collect a loose
+coconut after its final bounce.
+
+Return together when all targets are filled. Only the host needs to press
+R on the bill. Wait for each PC to load. Keep your game open and stay in
+the room. After Festival Grove, the route returns to Mango Court. If the
+crew is wiped out, R retries the same property.
+
+THE FIRST FIVE MINUTES
+
+- Pick a climber and a catcher. Walk with WASD. Shift runs. Space jumps.
+- Climber walks right up to the trunk and presses E, then holds W.
+  If fruit is at your feet, look up the trunk before pressing E to climb.
+  Circle with A or D to avoid bees. On the palm, Space braces your grip
+  or catches a slip. Hold Space through a gust or let a squirrel pass.
+  At the crown, aim at a green coconut and left-click
+  once. Look down or press F. Click to throw or hold and release for power.
+- Catcher stands near the basket, looks up and holds the RIGHT mouse
+  button with empty hands. You can jump to meet a high throw. Press 1
+  to signal ready. Left click passes a catch. Right click puts it down.
+- Missed a catch? Get close to a good coconut and press E. At the tree,
+  look down to choose one from the pile. Gold brackets show the selected
+  fruit. Press F to face the basket, walk over and press E to bank it.
+- A body hit plays Vasu and bruises the fruit. A knockout plays FAAAA
+  on its own. Esc lets you turn off Meme sounds.
+- A head hit knocks a player out. Leave your hands free, stand near the
+  fallen player's head and hold E until the water bar fills. The cracked
+  thenga supplies the water. Release to cancel. If both players go down,
+  the job is lost. In larger rooms everyone must be down for game over.
+- T opens text chat. Esc opens Crew settings. Proximity voice starts off.
+  Enable it in settings and hold V while playing. Tab shows contributions.
+  Esc also lets each player silence meme sounds, mute a mate or leave.
+  Play continues while these menus are open. Ending the room ends the job.
+
+IF YOU CANNOT JOIN
+
+- Check both lobbies show v0.6.0 beside PRIVATE CO-OP, Internet is
+  selected and the whole ZIP has been extracted. If the DLL is missing,
+  extract again from the same ZIP. Do not download DLLs from other sites.
+- Give the host a moment to connect. Check that the host is still in the
+  room, a seat is free and the room is unlocked. Paste only the code.
+  If the host has restarted, ask for the new code.
+- If Copy full code also fails, try hosting on the other PC. If neither
+  PC can reach the relays, try later. Leave your router settings alone.
+- Online rooms use Iroh's public, rate-limited test infrastructure for
+  connecting and relay fallback. Congested or restricted networks can
+  cause delays or stop a connection. The game makes a temporary room
+  record for short codes. Relays see network metadata, and peers may
+  see each other's IP addresses on direct connections. Share privately.
+  https://docs.iroh.computer/add-a-relay
+
+ON THE SAME HOME WI-FI    /    OPTIONAL LAN MODE
+
+Both choose M, then LAN. Host selects Host a private room. Friend clicks
+Find on LAN, chooses the room and enters the four digits from the host.
+Click Join room. If search misses it, the host can click the address to
+choose the right adapter and send Copy invite. Paste the entire invite
+in Host IP or pasted invite. Leave Code empty and click Join room.
+
+LAN uses direct, unencrypted traffic on a trusted private network.
+It uses UDP 28741 for play and UDP 28742 for discovery. The four LAN
+digits only work with a local room or address. Use Internet for a friend
+at another house. Solo works offline. W enters the yard, then E mounts the palm up close.

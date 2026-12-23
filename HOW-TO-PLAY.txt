@@ -1,0 +1,79 @@
+THENGA    /    Coconut crew    /    0.6.0
+
+Run the installer or extract the whole Windows ZIP and keep thenga_link.dll
+beside THENGA.exe. Open THENGA. Press W for solo or M for the lobby.
+
+FIVE YARDS
+
+Use the arrows on the title screen or in the host's lobby to choose a
+starting level. The letter and coloured rings identify each working palm.
+Each has nine coconuts and three dry fronds. Harvest more for extra pay.
+
+                      Palms        Solo             Crew
+01  Mango Court         2          3 total          6 total
+02  Ferry Landing       2          2 per palm       4 per palm
+03  Coir Lane           3          2 per palm       3 per palm
+04  Monsoon Garden      3          3 per palm       4 per palm
+05  Festival Grove      4          3 per palm       4 per palm
+
+Take different palms or climb together. Press F with empty hands on the
+ground to face an unfinished palm. A coconut counts on its first landing
+or loss. Watch it bounce, then collect it when the gold brackets appear.
+The host presses R at the bill to take everyone to the next yard. Keep
+the game open. You stay in the room and loop to Mango Court after level 5.
+
+ON THE GROUND
+
+WASD walks. Shift runs. Space jumps. Walk right up to the palm and press
+E to climb. When there is a coconut at your feet, E picks it up first.
+Look down to select a loose coconut. Look up the trunk to climb past it.
+F faces the basket when carrying fruit. E puts it in the basket for +₹30.
+Right click puts it down. A previously scored coconut earns only the bonus.
+
+CO-OP    /    2 TO 4 PLAYERS
+
+Both press M, pick a skin using the arrows or swatches and choose Internet.
+Host clicks Host online and shares Copy code privately. Friend clicks
+Paste, then Join room. Host clicks Start job once both names appear.
+If needed, use Copy full code in the same field. See Play with a friend.txt
+for LAN and troubleshooting. Everyone needs the same version.
+
+With free hands HOLD RIGHT CLICK to catch a pass. Jump for a high catch.
+Left click passes a caught fruit. A successful relay earns ₹40 extra once.
+On the palm, hold Space near a slipping climber to help. Return together
+after meeting the targets. Collect any loose fruit before the bill closes.
+
+Body hits play Vasu and bruise the coconut. Only head hits play FAAAA.
+A coconut to the head causes a ragdoll knockout. Stand by your teammate's
+head with empty hands. Hold E to pour water from the split coconut.
+If everyone goes down, the host can retry the property with R.
+
+T opens text chat. 1 through 4 call out to the crew. Tab shows scores.
+Esc opens the live crew menu. Enable proximity voice there and hold V
+to speak. The microphone starts off.
+
+CLIMBING AND HARVESTING
+
+1. At the trunk press E, then hold W to climb. A or D circles the trunk.
+   Circle away from a hive. Brace with Space while a squirrel runs past
+   or during a gust. Watch the ribbons. On a slip, press Space before the
+   ring empties. A fall preserves earlier work.
+2. At the crown, aim at a green coconut. Left-click once to cut and catch.
+   Left-click a yellow band to trim a dry frond for ₹20.
+3. Look down. Click again to throw, hold and release for more power, or
+   right-click to drop. Q whistles a warning. F turns your view back up.
+4. Hold S to descend after meeting the targets. If good fruit is
+   on the ground, take nine extra seconds to gather it or press Enter
+   to settle the bill with empty hands. R takes the next job.
+
+A good coconut pays ₹50. Lost or bruised fruit earns nothing. Repairs come
+out of your pay. Hold Space or circle with A / D to dodge a flying chappal.
+
+C toggles hand-over-hand mode. Use E at the tree, then alternate left
+and right clicks, starting with the left. Both modes use the same crown.
+
+Esc opens settings. F11 toggles fullscreen. The damage shout contains
+strong Malayalam language. Turn off Meme sounds to silence it and other
+meme reactions, or choose Effects only to remove spoken audio.
+
+Credits and licences are in the credits folder.

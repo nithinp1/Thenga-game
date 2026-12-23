@@ -1,0 +1,20 @@
+game/.godot/
+game/*.tmp
+build/
+versions/
+playtests/
+__pycache__/
+tools/.venv/
+native/crew_link/target/
+*.log
+# Local releases, scratch media, and private project notes
+/*.zip
+/*.exe
+/*.mp4
+/*.mp3
+/AGENTS.md
+/THENGA-HANDOFF.md
+game/export_credentials.cfg
+*.pfx
+*.p12
+.env*
